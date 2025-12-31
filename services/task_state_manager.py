@@ -67,6 +67,29 @@ class TaskStateManager:
         """
         return self.task_collection.update_task(task_id, status=status)
 
+    def update_task(self, task_id: str, title: str = None, description: str = None) -> bool:
+        """
+        Update a task's title and/or description, return success status
+
+        Args:
+            task_id: ID of the task to update
+            title: New title for the task (optional)
+            description: New description for the task (optional)
+
+        Returns:
+            bool: True if the update was successful, False otherwise
+        """
+        updates = {}
+        if title is not None:
+            updates['title'] = title
+        if description is not None:
+            updates['description'] = description
+
+        if not updates:
+            return True  # No updates needed, consider it successful
+
+        return self.task_collection.update_task(task_id, **updates)
+
     def delete_task(self, task_id: str) -> bool:
         """
         Delete a task, return success status

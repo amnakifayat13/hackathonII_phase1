@@ -34,6 +34,7 @@ Examples:
   python main.py add --title "Buy groceries" --description "Milk, bread, eggs"
   python main.py list
   python main.py complete --id <task_id>
+  python main.py update --id <task_id> --title "New title" --description "New Items"
   python main.py delete --id <task_id>
 
 Interactive mode:
@@ -54,6 +55,12 @@ Interactive mode:
     # Complete
     complete_parser = subparsers.add_parser("complete", help="Mark task as completed")
     complete_parser.add_argument("--id", required=True, help="Task ID")
+
+    # Update ✅
+    update_parser = subparsers.add_parser("update", help="Update a task")
+    update_parser.add_argument("--id", required=True, help="Task ID")
+    update_parser.add_argument("--title", help="New title")
+    update_parser.add_argument("--description", help="New description")
 
     # Delete
     delete_parser = subparsers.add_parser("delete", help="Delete a task")
@@ -76,10 +83,22 @@ def signal_handler(sig, frame):
 def execute_command(args, console_handler):
     if args.command == "add":
         print(console_handler.handle_add_command(args.title, args.description))
+
     elif args.command == "list":
         print(console_handler.handle_list_command())
+
     elif args.command == "complete":
         print(console_handler.handle_complete_command(args.id))
+
+    elif args.command == "update":
+        print(
+            console_handler.handle_update_command(
+                task_id=args.id,
+                title=args.title,
+                description=args.description
+            )
+        )
+
     elif args.command == "delete":
         print(console_handler.handle_delete_command(args.id))
 
@@ -106,12 +125,11 @@ def interactive_mode(parser, console_handler):
                 parser.print_help()
                 continue
 
-            # ✅ CRITICAL FIX: shlex.split
+            # ✅ Proper shell-style parsing
             args = parser.parse_args(shlex.split(raw_input_line))
             execute_command(args, console_handler)
 
         except SystemExit:
-            # argparse errors
             continue
         except KeyboardInterrupt:
             print("\nGoodbye 👋")
@@ -141,7 +159,6 @@ def main():
         args = parser.parse_args()
         execute_command(args, console_handler)
     else:
-        # Interactive mode
         interactive_mode(parser, console_handler)
 
 
