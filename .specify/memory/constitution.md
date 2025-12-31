@@ -1,55 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: 1.0.0 → 1.0.1
+- Modified principles: None
+- Added sections: Virtual Environment Requirements
+- Removed sections: None
+- Templates requiring updates: ✅ All templates updated
+- Follow-up TODOs: None
+-->
+
+# Hackathon2 Phase I Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### In-Memory Architecture
+All data must live in memory only; no database, file persistence, or external storage systems. Application state is destroyed on exit. Data management occurs exclusively through in-memory structures and Python objects.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Console-Only Interface
+Application must be CLI-only with terminal interaction as the sole user interface. No web frameworks, GUIs, or UI components allowed. All input/output occurs through console commands and responses.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Clean Architecture (NON-NEGOTIABLE)
+Maintain clear separation of concerns with modular architecture: core/ for business logic, services/ for in-memory state management, cli/ for terminal interaction, main.py as entry point. Each layer has distinct responsibilities with proper abstractions.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Type Safety
+All code must include type hints for functions, methods, and variables. Static type checking compliance required. Use typing module for complex type annotations and maintain production-ready code quality.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Python 3.11+ and uv Dependency Management
+Use Python 3.11+ exclusively with uv for project and dependency management. Project must be created using `uv init`. All dependencies managed through pyproject.toml.
 
-### [PRINCIPLE_6_NAME]
+### No Simplification of Architecture
+Architecture must follow the specified structure (core/, services/, cli/, main.py) without simplification. Each layer must be implemented with proper abstractions and clear function boundaries.
 
+## Technology Stack Requirements
 
-[PRINCIPLE__DESCRIPTION]
+The project must use:
+- Python 3.11+ runtime
+- uv for dependency and project management
+- Console/CLI interface only
+- In-memory data structures only
+- No external frameworks beyond standard library and uv-managed dependencies
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Virtual Environment Requirements
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Virtual environment must be created using `uv venv` command
+- Virtual environment must be activated before running the application
+- Activation command: `source .venv/bin/activate` (Linux/Mac) or `source .venv\Scripts\activate` (Windows)
+- Dependencies installed via `uv sync` or `uv pip install`
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Project initialized with `uv init`
+- Virtual environment created and activated using `uv venv` and activation command
+- Code follows PEP 8 style guidelines
+- Functions have clear boundaries and single responsibilities
+- Type hints required for all public interfaces
+- Code is readable, production-ready, and extensible for future phases
+- No persistence, database, or UI components added at any time
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution defines mandatory rules for the hackathon project. All code must comply with these principles. Architecture cannot be simplified or modified from the specified structure. No database, file persistence, or web frameworks may be introduced. All data must remain in-memory only.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.1 | **Ratified**: 2025-12-31 | **Last Amended**: 2025-12-31
